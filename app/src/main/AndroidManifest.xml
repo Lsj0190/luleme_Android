@@ -15,17 +15,29 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Luleme">
+        <activity android:name=".QuickEntry" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Luleme">
+        </activity>
+        <activity-alias android:name=".Original" android:targetActivity=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
+        </activity-alias>
+        <activity-alias android:name=".Plain" android:enabled="false" android:icon="@drawable/plain" android:label="日历笔记" android:targetActivity=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <receiver android:name=".ForestWidget" android:label="林间" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
         <receiver
             android:name=".receiver.AlarmReceiver"
             android:exported="false" />

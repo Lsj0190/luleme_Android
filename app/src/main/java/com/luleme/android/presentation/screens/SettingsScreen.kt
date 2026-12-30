@@ -90,7 +90,7 @@ fun SettingsScreen(
     var pin2 by remember { mutableStateOf("") }
     var showPinDisable by remember { mutableStateOf(false) }
     var disablePin by remember { mutableStateOf("") }
-    var showClearConfirm by remember { mutableStateOf(false) }
+
     var reminderTextDraft by remember { mutableStateOf("") }
 
     LaunchedEffect(snap?.reminderText) {
@@ -107,61 +107,6 @@ fun SettingsScreen(
             ReminderScheduler.getInstance(context).applyDaily(
                 DailyReminderConfig(current.reminderHour, current.reminderMinute, text.ifEmpty { DEFAULT_REMINDER_TEXT })
             )
-        }
-    }
-
-    val exportLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/json")
-    ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            try {
-                val records = RecordRepository.getInstance(context).getAll()
-                val payload = mapOf(
-                    "app" to "鹿了么",
-                    "version" to 1,
-                    "exportedAt" to System.currentTimeMillis(),
-                    "records" to records
-                )
-                val json = Gson().toJson(payload)
-                context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
-                Toast.makeText(context, "导出成功", Toast.LENGTH_SHORT).show()
-            } catch (_: Exception) {
-                Toast.makeText(context, "导出失败", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    val importLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            try {
-                val text = context.contentResolver.openInputStream(uri)?.use { stream ->
-                    BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).readText()
-                } ?: return@launch
-                val root = Gson().fromJson(text, JsonObject::class.java)
-                if (!root.has("version") || !root.get("version").isJsonPrimitive) {
-                    Toast.makeText(context, "备份格式无效", Toast.LENGTH_SHORT).show()
-                    return@launch
-                }
-                if (!root.has("records") || !root.get("records").isJsonArray) {
-                    Toast.makeText(context, "备份格式无效", Toast.LENGTH_SHORT).show()
-                    return@launch
-                }
-                val type = object : TypeToken<List<Map<String, Any?>>>() {}.type
-                val rawList: List<Map<String, Any?>> = Gson().fromJson(root.get("records"), type)
-                val parsed = rawList.mapNotNull { parseRecord(it) }
-                val repo = RecordRepository.getInstance(context)
-                repo.clearAll()
-                for (r in parsed) {
-                    repo.add(r.timestamp, r.mood, r.note)
-                }
-                Toast.makeText(context, "已导入 ${parsed.size} 条记录", Toast.LENGTH_SHORT).show()
-            } catch (_: Exception) {
-                Toast.makeText(context, "导入失败", Toast.LENGTH_SHORT).show()
-            }
         }
     }
 
@@ -381,23 +326,13 @@ fun SettingsScreen(
                             "葛神模式：记录后 8 小时提醒你再来一次",
                             Toast.LENGTH_SHORT
                         ).show()
-                        val last = RecordRepository.getInstance(context).getAll().firstOrNull()
+                        val last = com.luleme.android.Vault.last(context)
                         if (last != null) {
-                            scheduler.syncGeshenFromLastRecord(last.timestamp)
+                            scheduler.syncGeshenFromLastRecord(last)
                         }
                     }
                 }
             )
-        }
-
-        SectionCard(title = "数据") {
-            ActionRow("导出备份") {
-                exportLauncher.launch(backupFileName(System.currentTimeMillis()))
-            }
-            ActionRow("导入备份（替换现有）") {
-                importLauncher.launch(arrayOf("application/json", "*/*"))
-            }
-            ActionRow("清空全部记录", danger = true) { showClearConfirm = true }
         }
 
         SectionCard(title = "关于") {
@@ -508,26 +443,7 @@ fun SettingsScreen(
         )
     }
 
-    if (showClearConfirm) {
-        AlertDialog(
-            onDismissRequest = { showClearConfirm = false },
-            title = { Text("清空全部记录？") },
-            text = { Text("此操作不可撤销。") },
-            confirmButton = {
-                TextButton(onClick = {
-                    scope.launch {
-                        RecordRepository.getInstance(context).clearAll()
-                        ReminderScheduler.getInstance(context).cancelGeshen()
-                        showClearConfirm = false
-                        Toast.makeText(context, "已清空", Toast.LENGTH_SHORT).show()
-                    }
-                }) { Text("清空", color = extras.danger) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearConfirm = false }) { Text("取消") }
-            }
-        )
-    }
+
 }
 
 @Composable

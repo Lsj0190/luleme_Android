@@ -23,8 +23,8 @@ class AlarmReceiver : BroadcastReceiver() {
         val kind = intent?.getStringExtra(EXTRA_KIND) ?: return
         val text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
         val title = when (kind) {
-            KIND_GESHEN -> "葛神模式"
-            else -> "鹿了么"
+            KIND_GESHEN -> "日程提醒"
+            else -> "日记提醒"
         }
         ReminderScheduler.getInstance(context).ensureChannel()
         val notification = NotificationCompat.Builder(
@@ -33,7 +33,8 @@ class AlarmReceiver : BroadcastReceiver() {
         )
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
-            .setContentText(text)
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
+            .setContentText(if(kind==KIND_DAILY && text.isNotBlank() && text!="是时候鹿了！") text else "留一点时间给自己。")
             .setContentIntent(ReminderScheduler.activityPendingIntent(context))
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

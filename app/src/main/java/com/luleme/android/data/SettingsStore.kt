@@ -42,7 +42,7 @@ class SettingsStore private constructor(private val dataStore: DataStore<Prefere
             reminderEnabled = prefs[Keys.REMINDER_ENABLED] ?: false,
             reminderHour = prefs[Keys.REMINDER_HOUR] ?: 21,
             reminderMinute = prefs[Keys.REMINDER_MINUTE] ?: 0,
-            reminderText = prefs[Keys.REMINDER_TEXT] ?: "是时候鹿了！",
+            reminderText = prefs[Keys.REMINDER_TEXT] ?: "留一点时间给自己。",
             reminderIds = parseIds(prefs[Keys.REMINDER_IDS] ?: ""),
             geshenEnabled = prefs[Keys.GESHEN_ENABLED] ?: false,
             geshenReminderId = prefs[Keys.GESHEN_REMINDER_ID] ?: 0,

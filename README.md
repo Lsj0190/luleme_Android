@@ -1,6 +1,15 @@
 # 🦌 鹿了么
 
-本地私密健康记录 App（Android / Kotlin + Jetpack Compose）。
+## 林间手记 · Android 2.1
+
+基于 [Lobing11/luleme_Android](https://github.com/Lobing11/luleme_Android) 的个人维护版。使用 Kotlin 和本地 WebView 界面，保留上游 Compose 源码。鸿蒙版见 [Lsj0190/luleme](https://github.com/Lsj0190/luleme)。
+
+- 首页和桌面小组件支持一键记录，记录后可撤销。林间插画由 Muse 辅助创作。
+- 统计页提供分布、时间印记与年度回顾。报告只在本地生成，导出图片前请检查可见内容。
+- 来源由用户主动添加，回访会交给外部浏览器。不读取浏览历史或 Cookie。请妥善保管导出的备份。
+
+以下为上游项目介绍，界面和版本以当前源码为准。
+
 
 对标「月经记录」类 App 的交互模式，用于**本地记录**个人自慰/性健康数据。
 所有数据仅保存在设备本地，**应用不申请任何网络权限，不上传任何数据**。

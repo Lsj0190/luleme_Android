@@ -15,7 +15,7 @@ import java.util.Calendar
 
 const val DEFAULT_REMINDER_HOUR: Int = 21
 const val DEFAULT_REMINDER_MINUTE: Int = 0
-const val DEFAULT_REMINDER_TEXT: String = "是时候鹿了！"
+const val DEFAULT_REMINDER_TEXT: String = "留一点时间给自己。"
 const val GESHEN_TEXT: String = "想变得和葛神一样强大吗？快来鹿吧！"
 
 private const val GESHEN_DELAY_HOURS: Int = 8

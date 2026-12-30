@@ -2,20 +2,20 @@ package com.luleme.android.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-val PinkPrimary = Color(0xFFFF5E7E)
-val PinkPrimarySoftLight = Color(0xFFFFE3EA)
-val PinkPrimarySoftDark = Color(0xFF4A2A34)
+val PinkPrimary = Color(0xFF27654F)
+val PinkPrimarySoftLight = Color(0xFFE3EFE5)
+val PinkPrimarySoftDark = Color(0xFF224837)
 
-val BgLight = Color(0xFFFDF6F7)
-val BgDark = Color(0xFF191417)
+val BgLight = Color(0xFFF5F6F0)
+val BgDark = Color(0xFF101924)
 val CardLight = Color(0xFFFFFFFF)
-val CardDark = Color(0xFF241D20)
-val TextPrimaryLight = Color(0xFF2B2B2B)
+val CardDark = Color(0xFF1B2836)
+val TextPrimaryLight = Color(0xFF1A392E)
 val TextPrimaryDark = Color(0xFFF5F0F2)
-val TextSecondaryLight = Color(0xFF8A8A8E)
+val TextSecondaryLight = Color(0xFF627669)
 val TextSecondaryDark = Color(0xFF9E9598)
-val BorderLight = Color(0xFFF0E3E6)
-val BorderDark = Color(0xFF332A2E)
+val BorderLight = Color(0xFFDDE5DD)
+val BorderDark = Color(0xFF2D3B49)
 val DangerLight = Color(0xFFE5484D)
 val DangerDark = Color(0xFFFF6B6F)
 

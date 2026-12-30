@@ -31,9 +31,9 @@ class BootReceiver : BroadcastReceiver() {
                     )
                 }
                 if (snap.geshenEnabled) {
-                    val last = RecordRepository.getInstance(context).getAll().firstOrNull()
+                    val last = com.luleme.android.Vault.last(context)
                     if (last != null) {
-                        scheduler.syncGeshenFromLastRecord(last.timestamp)
+                        scheduler.syncGeshenFromLastRecord(last)
                     }
                 }
             } finally {

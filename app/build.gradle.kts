@@ -13,12 +13,13 @@ android {
         applicationId = "com.luleme.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1000200
-        versionName = "1.2.0"
+        versionCode = 2010000
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug { applicationIdSuffix = ".review" }
         release {
             isMinifyEnabled = false
             proguardFiles(
